@@ -40,6 +40,29 @@ Estado posterior à auditoria de 6A: o usuário confirmou sua publicação em **
 
 ## Requisitos e instalação
 
+**Estado posterior — Etapa 8A:** o usuário confirmou a **7C publicada em `7e736f5`**, com **GitHub Actions #15 / 45943711591 — Success**, encerrando oficialmente as Etapas 1 a 7. Baseline: **887/887** (116 Domain, 189 Application, 582 Integration); a medição anterior concluiu 32 cenários/160 amostras/64 planos reais sem novo índice. A **8A está implementada localmente**, com correções de privacidade dos logs, `no-store` em toda a API e exclusão de configurações/credenciais locais do build Docker. A suíte passou a **900 testes** (13 novos de Integration). No sandbox: restore/build aprovados com NU1900; **441 aprovados, 459 falhas de fixture Docker, zero ignorados**. A auditoria NuGet permanece **inconclusiva** e a imagem requer validação externa isolada; nenhuma publicação ou nova CI é atribuída à 8A. Veja [escopo e evidências](docs/etapa-8/entrega-8a-validacao.md) e [limitações operacionais](docs/etapa-8/seguranca-e-operacao.md). **8B e 8C pendentes.** Ambiente persistente preservado; API continua demonstrativa, somente com dados fictícios.
+
+Validação externa da 8A, em procedimentos separados que preservam os históricos:
+
+```powershell
+& C:\FinanceFlow\scripts\Test-DockerSuite.ps1
+& C:\FinanceFlow\scripts\Test-DependencyAudit.ps1
+& C:\FinanceFlow\scripts\Test-OperationalImage.ps1
+```
+
+O primeiro exige **900/900** nos três módulos; o segundo consulta nuget.org para pacotes diretos/transitivos e falha se a auditoria for inconclusiva; o terceiro constrói tag diagnóstica única e usa somente SQL/API/rede/volume descartáveis próprios, sem iniciar o Compose persistente. A validação real do workflow alterado permanece futura.
+
+**Auditoria final da 8A — 28/11:** os artefatos externos foram conferidos: **900/900** em `20261128-002919-177-53f26d`, todos os **887 anteriores preservados**, auditoria NuGet concluída em `20261128-004426-299-7adc0079` (105 pares pacote/versão, sem advisories identificados nessa consulta) e validação operacional da imagem com saída zero em `20261128-005826-715-6ba5644d`, incluindo recuperação do SQL e limpeza dos recursos próprios. A pendência histórica de acesso à fonte NuGet está encerrada por essa evidência, sem declaração de ausência absoluta de vulnerabilidades. Contudo, **a 8A não está aprovada para commit**: foi reproduzido um **P2 no validador dos relatórios NuGet**, que aceita JSON estruturalmente incompleto com `completed=true`. Os relatórios reais apresentados estão completos e continuam válidos; o controle do procedimento precisa ser corrigido separadamente. Nesta auditoria somente documentação foi alterada. Veja [evidências, achado e proposta](docs/etapa-8/entrega-8a-validacao.md#auditoria-técnica-final--28112026). 8A não publicada, CI nova ainda não executada; 8B/8C pendentes.
+
+**Correção posterior do P2:** o validador agora confere projetos da solução/ferramenta, frameworks avaliados pelo MSBuild, inventários contra o grafo restaurado e relatórios/advisories oficiais. A regressão offline versionada passou **37/37**, e o replay dos JSONs externos também **37/37**, em Windows PowerShell5.1. Não houve nova consulta NuGet, repetição dos900 testes ou do Docker; as evidências anteriores estão preservadas. A CI passou a executar a regressão antes da auditoria real. **Revalidação externa do procedimento corrigido ainda pendente; 8A não aprovada para commit.**
+
+**Parecer complementar da 8A — 29/11/2026:** o P2 de integridade foi **encerrado** pela conferência das novas evidências externas do usuário. A regressão `20261128-020812-783-345a6443` aprovou **37/37**: quatro controles legítimos aceitos e 33 inválidos rejeitados com saída não zero, `completed=false` e diagnóstico correspondente. A auditoria NuGet real `20261128-021033-968-991efc61`, com SDK **10.0.404**, cobriu os sete projetos da solução e QueryAnalysis, todos em `net10.0`: **259 ocorrências e 105 pares únicos pacote/versão**, inventários completos, 15 códigos de saída zero, `completed=true`, `reportsValidated=true` e nenhum NU1900–NU1905 ou advisory identificado nessa consulta. Os **900/900** funcionais e a validação operacional com 39 saídas zero permanecem válidos e preservados por hashes; nenhum procedimento aprovado foi repetido nesta conferência. **8A aprovada tecnicamente para commit, ainda não publicada.** PowerShell 5.1 foi comprovado; PowerShell 7/Linux e o workflow alterado dependem da futura CI, sem aprovação antecipada da #16. **8B e 8C continuam pendentes.** Consulte o [parecer e a matriz final](docs/etapa-8/entrega-8a-validacao.md#parecer-técnico-complementar-e-encerramento-do-p2--29112026); o resultado NuGet não representa ausência absoluta de vulnerabilidades.
+
+```powershell
+& C:\FinanceFlow\scripts\Test-DependencyAuditRegression.ps1
+& C:\FinanceFlow\scripts\Test-DependencyAudit.ps1
+```
+
 - .NET SDK estável da faixa 10.0.4xx; global.json aceita patches dessa faixa, incluindo 10.0.404.
 - Git e um editor como VS Code.
 - Acesso HTTPS ao NuGet para restaurar dependências.

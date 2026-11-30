@@ -29,6 +29,11 @@ builder.Logging.AddConsole();
 // Suppress provider error messages that could include SQL values or credentials.
 builder.Logging.AddFilter("Microsoft.EntityFrameworkCore.Database.Command", LogLevel.None);
 builder.Logging.AddFilter("Microsoft.EntityFrameworkCore.Update", LogLevel.None);
+builder.Logging.AddFilter("Microsoft.EntityFrameworkCore.Query", LogLevel.None);
+builder.Logging.AddFilter("Microsoft.EntityFrameworkCore.Database.Connection", LogLevel.None);
+builder.Logging.AddFilter("Microsoft.EntityFrameworkCore.Database.Transaction", LogLevel.None);
+// Request-start/finish messages include the raw query string even without HTTP logging.
+builder.Logging.AddFilter("Microsoft.AspNetCore.Hosting.Diagnostics", LogLevel.Warning);
 builder.WebHost.ConfigureKestrel(options => options.Limits.MaxRequestBodySize = 16_384);
 builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddApiAuthentication();
@@ -67,26 +72,9 @@ if (!app.Environment.IsDevelopment()) app.UseHsts();
 app.UseRouting();
 app.Use(async (context, next) =>
 {
-    if ((HttpMethods.IsPut(context.Request.Method) || HttpMethods.IsPatch(context.Request.Method))
-        && (context.Request.Path.StartsWithSegments("/api/v1/accounts")
-            || context.Request.Path.StartsWithSegments("/api/v1/categories")))
+    if (context.Request.Path.StartsWithSegments("/api"))
     {
-        // Include validation, authentication and rate-limit errors, even before controller execution.
-        context.Response.OnStarting(() =>
-        {
-            context.Response.Headers.CacheControl = "no-store";
-            return Task.CompletedTask;
-        });
-    }
-
-    if (context.Request.Path.StartsWithSegments("/api/v1/transactions")
-        || context.Request.Path.StartsWithSegments("/api/v1/transfers")
-        || context.Request.Path.StartsWithSegments("/api/v1/reports")
-        || (HttpMethods.IsGet(context.Request.Method)
-            && context.Request.Path.StartsWithSegments("/api/v1/accounts")
-            && (context.Request.Path.Value!.TrimEnd('/').EndsWith("/balance", StringComparison.OrdinalIgnoreCase)
-                || context.Request.Path.Value.TrimEnd('/').EndsWith("/statement", StringComparison.OrdinalIgnoreCase))))
-    {
+        // Tokens, profiles and financial data, including failures before controller execution.
         context.Response.OnStarting(() =>
         {
             context.Response.Headers.CacheControl = "no-store";

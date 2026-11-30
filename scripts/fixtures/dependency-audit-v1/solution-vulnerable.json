@@ -1,0 +1,30 @@
+{
+    "version":  1,
+    "parameters":  "--vulnerable --include-transitive",
+    "sources":  [
+                    "https://api.nuget.org/v3/index.json"
+                ],
+    "projects":  [
+                     {
+                         "path":  "src/FinanceFlow.Api/FinanceFlow.Api.csproj"
+                     },
+                     {
+                         "path":  "src/FinanceFlow.Application/FinanceFlow.Application.csproj"
+                     },
+                     {
+                         "path":  "src/FinanceFlow.Domain/FinanceFlow.Domain.csproj"
+                     },
+                     {
+                         "path":  "src/FinanceFlow.Infrastructure/FinanceFlow.Infrastructure.csproj"
+                     },
+                     {
+                         "path":  "tests/FinanceFlow.Application.Tests/FinanceFlow.Application.Tests.csproj"
+                     },
+                     {
+                         "path":  "tests/FinanceFlow.Domain.Tests/FinanceFlow.Domain.Tests.csproj"
+                     },
+                     {
+                         "path":  "tests/FinanceFlow.IntegrationTests/FinanceFlow.IntegrationTests.csproj"
+                     }
+                 ]
+}

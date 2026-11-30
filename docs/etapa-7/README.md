@@ -96,3 +96,7 @@ O catálogo confirma **17 índices financeiros por base**. Planos mostram scans,
 **APROVADA PARA COMMIT — ETAPA 7 TECNICAMENTE CONCLUÍDA.** Sem achado bloqueante identificado. Apenas os quatro documentos autorizados foram alterados nesta auditoria; código/testes/ferramenta/scripts e evidências anteriores permaneceram preservados por hashes. Main@9db921e, 16 arquivos locais (sete modificados/nove novos), staging vazio e git diff --check aprovado. Não houve stage, commit, push ou acesso ao ambiente persistente. A auditoria NuGet continua inconclusiva: consoles externos sem NU1900 não equivalem a uma consulta de vulnerabilidades conclusiva.
 
 **7C ainda não publicada nem aprovada pela CI; o encerramento oficial da Etapa 7 depende da publicação autorizada e CI correspondente. Etapa 8 permanece pendente.**
+
+## Publicação posterior e encerramento oficial
+
+O usuário confirmou **7C publicada em `7e736f5c289a4c9c68b7f565ca096fdc220b0263`**, `feat: consolidate financial queries and performance analysis`, com **GitHub Actions #15 / 45943711591 — Success** e baseline de **887/887**. As Etapas 1 a 7 estão oficialmente concluídas. Esse registro posterior preserva o histórico de implementação/auditoria acima e não atribui à 7C resultados da [8A](../etapa-8/README.md), autorizada separadamente; 8B e 8C permanecem pendentes.

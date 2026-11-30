@@ -18,8 +18,16 @@ jobs:
       - name: Verify Docker for mandatory SQL Server integration tests
         run: docker info
       - run: dotnet restore FinanceFlow.slnx --configfile NuGet.Config
+      - name: Verify dependency audit integrity without network
+        shell: pwsh
+        run: ./scripts/Test-DependencyAuditRegression.ps1
+      - name: Audit direct and transitive dependencies against nuget.org
+        shell: pwsh
+        run: ./scripts/Test-DependencyAudit.ps1
       - run: dotnet build FinanceFlow.slnx --configuration Release --no-restore
       - run: dotnet test FinanceFlow.slnx --configuration Release --no-build --no-restore
         env:
           # Fixtures generate cryptographic credentials and keys in memory for each run.
           DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+      - name: Build diagnostic runtime image without publishing
+        run: docker build --tag financeflow-api:ci-${{ github.run_id }} .

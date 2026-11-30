@@ -6,6 +6,16 @@
 .env
 .env.*
 **/*.pfx
+**/*.p12
 **/*.pem
 **/*.key
 **/*.log
+**/appsettings.Local.json
+.aws
+.codex
+.agents
+.vs
+.idea
+**/*.user
+**/*.suo
+**/*.dmp
