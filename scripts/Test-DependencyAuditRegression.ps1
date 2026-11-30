@@ -79,6 +79,17 @@ if ($Scenario) {
     function Invoke-WebRequest {
         if ($global:FinanceFlowAuditReplay.Scenario -eq 'source-unavailable') { throw 'Synthetic vulnerability source unavailable.' }
         if ($global:FinanceFlowAuditReplay.Scenario -eq 'invalid-index') { return [pscustomobject]@{ Content = '{}' } }
+        if ($global:FinanceFlowAuditReplay.Scenario -in @('offset-index-timestamp', 'invalid-index-timestamp', 'numeric-index-timestamp')) {
+            $entries = @($global:FinanceFlowAuditReplay.Index | ConvertFrom-Json)
+            if ($entries.Count -eq 1 -and $entries[0] -is [Array]) { $entries = $entries[0] }
+            $entries[0].'@updated' = switch ($global:FinanceFlowAuditReplay.Scenario) {
+                'offset-index-timestamp' { '2026-11-27T23:35:11.2493577+03:00' }
+                'invalid-index-timestamp' { 'not-a-timestamp' }
+                'numeric-index-timestamp' { 123 }
+            }
+            # Enumerate elements to avoid PS5.1 serializing the JSON array's wrapper.
+            return [pscustomobject]@{ Content = ($entries | ConvertTo-Json -Depth 8) }
+        }
         if ($global:FinanceFlowAuditReplay.Scenario -eq 'single-entry-index') {
             $entry = ($global:FinanceFlowAuditReplay.Index | ConvertFrom-Json)[0]
             return [pscustomobject]@{ Content = ('[' + ($entry | ConvertTo-Json -Depth 8) + ']') }
@@ -154,7 +165,8 @@ $cases = @(
     'source-unavailable', 'restore-failed', 'query-failed', 'legitimate-empty-project', 'tool-query-failed',
     'unsupported-version', 'invalid-advisory', 'invalid-source', 'missing-assets', 'invalid-index',
     'null-report', 'empty-project-array', 'duplicate-framework', 'unexpected-framework', 'missing-advisory-url', 'duplicate-package',
-    'relative-paths', 'single-entry-index', 'tool-incomplete', 'missing-requested-version', 'array-report', 'query-warning', 'empty-sdk'
+    'relative-paths', 'single-entry-index', 'tool-incomplete', 'missing-requested-version', 'array-report', 'query-warning', 'empty-sdk',
+    'offset-index-timestamp', 'invalid-index-timestamp', 'numeric-index-timestamp'
 )
 $diagnostics = @{
     'empty-object' = 'version'; 'malformed-json' = 'JSON'; 'missing-artifact' = 'missing'
@@ -169,8 +181,11 @@ $diagnostics = @{
     'tool-incomplete' = 'project missing'; 'missing-requested-version' = 'requestedVersion'; 'array-report' = 'object'
     'query-warning' = 'reported problems'
     'empty-sdk' = 'SDK version'
+    'invalid-index-timestamp' = 'Invalid vulnerability index update timestamp'
+    'numeric-index-timestamp' = '@updated must be a nonempty string'
 }
 $hostExecutable = (Get-Process -Id $PID).Path
+Write-Output "Dependency audit regression runtime: PowerShell $($PSVersionTable.PSVersion); $([Environment]::OSVersion.Platform)"
 $results = @()
 foreach ($case in $cases) {
     $caseDirectory = Join-Path $ResultsDirectory $case
@@ -180,7 +195,7 @@ foreach ($case in $cases) {
         & $hostExecutable -NoProfile -File $PSCommandPath -Scenario $case -ReferenceDirectory $ReferenceDirectory -ResultsDirectory $caseDirectory *> (Join-Path $ResultsDirectory ($case + '.log'))
         $code = $LASTEXITCODE
     } finally { $ErrorActionPreference = $previous }
-    $successExpected = $case -in @('real-complete', 'legitimate-empty-project', 'relative-paths', 'single-entry-index')
+    $successExpected = $case -in @('real-complete', 'legitimate-empty-project', 'relative-paths', 'single-entry-index', 'offset-index-timestamp')
     $summaryPath = Join-Path $caseDirectory 'summary.json'
     $summary = if (Test-Path -LiteralPath $summaryPath) { Get-Content $summaryPath -Raw | ConvertFrom-Json } else { $null }
     $recordedCode = Join-Path $caseDirectory 'audit.exitcode'
@@ -196,6 +211,11 @@ foreach ($case in $cases) {
     if ($case -eq 'known-vulnerability') { $valid = $valid -and @($summary.vulnerabilities).Count -gt 0 }
     $results += [pscustomobject]@{ scenario = $case; expectedSuccess = $successExpected; exitCode = $code; completed = $summary.completed; passed = [bool]$valid; diagnostic = $summary.failure }
     Write-Output "$case -> exit $code; regression passed=$valid"
+    if (-not $valid) {
+        $failure = if ($null -ne $summary -and $summary.failure) { $summary.failure } else { 'No audit failure diagnostic was recorded.' }
+        Write-Output "  diagnostic: $failure"
+        Write-Output "  expected success=$successExpected; completed=$($summary.completed); reportsValidated=$($summary.reportsValidated); log: $(Join-Path $ResultsDirectory ($case + '.log'))"
+    }
 }
 $passed = @($results | Where-Object { $_.passed }).Count
 [pscustomobject]@{ runtime = $PSVersionTable.PSVersion.ToString(); reference = $ReferenceDirectory; total = $cases.Count; passed = $passed; failed = $cases.Count - $passed; cases = $results } |

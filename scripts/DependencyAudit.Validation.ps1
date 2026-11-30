@@ -85,7 +85,14 @@ function Assert-AuditIndex([string]$Path) {
         $null = Get-AuditString $entry '@name' 'Vulnerability index entry'
         $address = Get-AuditString $entry '@id' 'Vulnerability index entry'
         Assert-AuditHttps $address 'Vulnerability index address'
-        $timestamp = Get-AuditString $entry '@updated' 'Vulnerability index entry'
+        # ConvertFrom-Json retains strings on PS5.1, but PS7 can parse ISO timestamps.
+        # Accept only those date types for this field; other JSON strings stay strict.
+        $updated = $entry.PSObject.Properties['@updated']
+        if ($null -ne $updated -and ($updated.Value -is [DateTime] -or $updated.Value -is [DateTimeOffset])) {
+            $timestamp = $updated.Value.ToString('O', [Globalization.CultureInfo]::InvariantCulture)
+        } else {
+            $timestamp = Get-AuditString $entry '@updated' 'Vulnerability index entry'
+        }
         $parsed = [DateTimeOffset]::MinValue
         if (-not [DateTimeOffset]::TryParse($timestamp, [ref]$parsed)) { throw 'Invalid vulnerability index update timestamp.' }
     }
