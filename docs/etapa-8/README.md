@@ -1,6 +1,6 @@
 # Etapa 8 — Operação e apresentação
 
-Baseline publicada atual: **main@1a9eac056f0ff4f1a2b56eea3ffcada4f6bb1b4f**, `feat: validate reproducible setup from a clean clone`. **8A e 8B oficialmente concluídas.** A [GitHub Actions #18 / 47674419548](https://github.com/JoaoVDM/FinanceFlow/actions/runs/47674419548) foi conferida diretamente: commit esperado e todas as etapas aprovadas. A reprodução da 8B permanece baseada em evidências compostas, com saída original 1 e limpeza complementar comprovada. A **8C está aprovada tecnicamente para commit e permanece aberta até publicação autorizada e CI aprovada**. Licença **[MIT](../../LICENSE)** aplicada, Copyright (c) 2026 João Vitor Domene Maganini; **v1.0.0 aprovada pelo autor**, sem tag ou release publicada.
+Baseline publicada atual: **main@5ad8348a803a2dcba5ef6a6ade83b9b1e31ea8a6**. **Etapas 1–7 e entregas 8A, 8B e 8C oficialmente concluídas; roadmap original do MVP encerrado.** A [GitHub Actions #19 / 47684284457](https://github.com/JoaoVDM/FinanceFlow/actions/runs/47684284457) foi conferida diretamente: SHA esperado e todas as etapas aprovadas. O autor confirmou nos logs 900/900 testes, Release sem erros/warnings, 40/40 regressões NuGet, auditoria e imagem aprovadas; informou também revisão visual sem problemas e MIT reconhecida pelo GitHub. Licença **[MIT](../../LICENSE)** publicada, Copyright (c) 2026 João Vitor Domene Maganini. **v1.0.0 aprovada/preparada, sem tag ou release publicada.** Os ajustes documentais desta rodada ainda não passaram por CI. A evidência composta da 8B permanece preservada, com saída original 1 e limpeza complementar comprovada.
 
 Baseline de início da 8A: **main@7e736f5**, `feat: consolidate financial queries and performance analysis`. O usuário confirmou publicação da 7C, **CI #15 / 45943711591 — Success** e encerramento das Etapas 1 a 7. A suíte externa anterior tem **887/887** (116 Domain, 189 Application, 582 Integration). A análise de desempenho concluiu 32 cenários, 160 amostras e 64 planos reais, sem necessidade de novos índices.
 
@@ -8,7 +8,7 @@ Baseline de início da 8A: **main@7e736f5**, `feat: consolidate financial querie
 |---|---|---|
 | 8A | Revisão operacional, segurança, configuração e validação isolada | Concluída/publicada; correção em 7f448b3; CI #17 Success |
 | 8B | Reprodução a partir de clone limpo | Concluída/publicada em 1a9eac0; CI #18 Success; evidências compostas e limpeza complementar preservadas |
-| 8C | Documentação profissional e preparação de release | Aprovada tecnicamente para commit; MIT aplicada e v1.0.0 aprovada; aberta até publicação autorizada e CI, sem tag/release publicada |
+| 8C | Documentação profissional e preparação de release | Concluída/publicada em 5ad8348; CI #19 Success; v1.0.0 preparada, sem tag/release publicada |
 
 Veja [validação 8A](entrega-8a-validacao.md) e [segurança e operação](seguranca-e-operacao.md). A API continua um portfólio com dados fictícios, sem aprovação para dados financeiros reais ou hospedagem pública. Nenhum serviço foi contratado ou publicado nesta entrega.
 

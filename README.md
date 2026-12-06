@@ -107,7 +107,7 @@ A soma dos saldos é uma reconciliação do exemplo; não existe endpoint de pat
 
 **900 testes funcionais aprovados**: 116 Domain, 189 Application e 595 Integration. A integração usa **SQL Server real**; Docker indisponível não é convertido em sucesso ou skip.
 
-A baseline publicada `1a9eac0` tem [CI #18 aprovada](https://github.com/JoaoVDM/FinanceFlow/actions/runs/47674419548). As evidências também incluem 40 regressões do auditor NuGet, 22 controles do orquestrador de clone e 32 cenários de desempenho. Não há percentual de cobertura ou capacidade de produção alegados.
+A baseline publicada `5ad8348` tem [CI #19 aprovada](https://github.com/JoaoVDM/FinanceFlow/actions/runs/47684284457): 900/900 testes, build Release sem erros/warnings, 40/40 regressões NuGet, auditoria de dependências e build da imagem aprovados. As evidências também incluem 22 controles do orquestrador de clone e 32 cenários de desempenho. Não há percentual de cobertura ou capacidade de produção alegados. Essa CI valida o commit publicado, não os ajustes documentais posteriores de encerramento.
 
 ```powershell
 dotnet restore FinanceFlow.slnx --configfile NuGet.Config
@@ -140,4 +140,4 @@ Sem frontend, integração bancária, importação automática, MFA, recuperaç�
 
 Desenvolvido por **[João Vitor Domene Maganini](https://github.com/JoaoVDM)** como portfólio backend .NET. Licenciado sob a **[MIT](LICENSE)**. Copyright (c) 2026 João Vitor Domene Maganini. Dependências e imagens de terceiros mantêm seus próprios termos.
 
-Etapas 1–7 e entregas 8A/8B concluídas. **8C aprovada tecnicamente para commit, aberta até publicação autorizada e CI aprovada.** A versão **v1.0.0 foi aprovada pelo autor**; tag e GitHub Release ainda não foram criadas/publicadas.
+**Etapas 1–7 e entregas 8A, 8B e 8C oficialmente concluídas: roadmap original do MVP encerrado.** A 8C e a licença MIT foram publicadas em `5ad8348`, com CI #19 Success. O autor informou revisão visual do repositório e dos diagramas sem problemas e reconhecimento da MIT pelo GitHub. A **v1.0.0 está aprovada e preparada, ainda sem tag ou GitHub Release publicada**; essas ações exigem autorização própria.

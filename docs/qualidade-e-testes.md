@@ -26,7 +26,9 @@ dotnet build tools/FinanceFlow.QueryAnalysis/FinanceFlow.QueryAnalysis.csproj --
 
 Docker precisa estar acessível aos testes. O runner é **Microsoft.Testing.Platform**, com xUnit v3. A ferramenta QueryAnalysis é um projeto independente da solução, abrangido explicitamente pelo auditor de dependências.
 
-O [workflow](../.github/workflows/build.yml) tem `contents: read` e executa Docker, restore, regressão offline de integridade, auditoria real de diretas/transitivas, build Release, suíte completa e build de imagem diagnóstica. Não usa continue-on-error, não publica imagem e não realiza deploy. A [CI #18 / 47674419548](https://github.com/JoaoVDM/FinanceFlow/actions/runs/47674419548) confirmou a baseline **1a9eac0** com todas as etapas aprovadas; não é validação antecipada do futuro commit documental 8C.
+O [workflow](../.github/workflows/build.yml) tem `contents: read` e executa Docker, restore, regressão offline de integridade, auditoria real de diretas/transitivas, build Release, suíte completa e build de imagem diagnóstica. Não usa continue-on-error, não publica imagem e não realiza deploy. A [CI #19 / 47684284457](https://github.com/JoaoVDM/FinanceFlow/actions/runs/47684284457) aprovou a baseline **5ad8348a803a2dcba5ef6a6ade83b9b1e31ea8a6**, encerrando a 8C. Status, SHA e etapas foram conferidos diretamente no GitHub; o autor confirmou nos logs **900/900**, zero falhas/ignorados, build Release com zero erros/warnings, **40/40** regressões NuGet, auditoria de dependências com saída zero e build da imagem aprovado. Não houve repetição local dessas validações. Essa CI não cobre os ajustes documentais posteriores de encerramento.
+
+A [CI #18 / 47674419548](https://github.com/JoaoVDM/FinanceFlow/actions/runs/47674419548) continua sendo a evidência histórica de **1a9eac0** e da publicação da 8B. O autor informou revisão visual do repositório e dos diagramas sem problemas após a publicação da 8C; não se atribui essa revisão a um renderer executado no sandbox. A licença MIT está publicada e reconhecida pelo GitHub conforme confirmação do autor.
 
 ## Validações complementares
 

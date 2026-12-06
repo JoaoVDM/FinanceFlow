@@ -1,5 +1,7 @@
 # Entrega 8C — Documentação profissional e preparação da primeira release
 
+**Estado atual: 8C publicada em 5ad8348 e oficialmente concluída, com CI #19 Success; roadmap original do MVP encerrado.** Licença MIT publicada. Versão v1.0.0 preparada e ainda sem tag/GitHub Release publicada. Os registros de implementação e auditoria abaixo preservam os estados históricos, inclusive pendências então existentes; o encerramento posterior está na última seção.
+
 ## Baseline e estado inicial da implementação
 
 **main@1a9eac056f0ff4f1a2b56eea3ffcada4f6bb1b4f**, `feat: validate reproducible setup from a clean clone`. Working tree e staging inicialmente vazios. Em **06/12/2026**, consulta direta ao GitHub confirmou [CI #18 / 47674419548](https://github.com/JoaoVDM/FinanceFlow/actions/runs/47674419548), job **146160779721**, SHA esperado e todas as etapas com sucesso. Etapas 1–7 e entregas 8A/8B oficialmente concluídas.
@@ -133,3 +135,17 @@ A inspeção documental não identificou JWT, senha utilizável, connection stri
 **A 8C continua oficialmente aberta até publicação autorizada e CI aprovada.** O encerramento do roadmap original do MVP e a publicação da primeira GitHub Release devem ser registrados separadamente quando efetivamente ocorrerem.
 
 **ENTREGA 8C APROVADA PARA COMMIT — DOCUMENTAÇÃO PROFISSIONAL CONCLUÍDA, LICENÇA MIT APLICADA E RELEASE v1.0.0 PREPARADA.**
+
+## Publicação e encerramento oficial da 8C e do roadmap do MVP
+
+Baseline publicada **main@5ad8348a803a2dcba5ef6a6ade83b9b1e31ea8a6**. A [GitHub Actions #19 / 47684284457](https://github.com/JoaoVDM/FinanceFlow/actions/runs/47684284457) foi conferida diretamente no GitHub: SHA esperado, status completed, conclusão success e todas as etapas do job **146192191474** aprovadas. O autor confirmou diretamente nos logs **900/900 testes funcionais**, zero falhas/ignorados, build Release com zero erros/warnings, **40/40 regressões NuGet**, auditoria de dependências com saída zero e build da imagem Docker aprovado.
+
+O autor informou revisão visual do repositório e dos diagramas sem identificar problemas e reconhecimento da licença MIT pelo GitHub. Essa revisão externa encerra a pendência visual registrada anteriormente; não é apresentada como renderização executada pelo sandbox. A MIT está publicada com o copyright autorizado. A versão **v1.0.0** continua aprovada/preparada, mas tag e GitHub Release não foram criadas/publicadas nesta atividade.
+
+**Etapas 1 a 7 e entregas 8A, 8B e 8C oficialmente concluídas. Roadmap original do MVP encerrado.** Isso conclui o escopo demonstrativo planejado, sem declarar prontidão para dados reais, hospedagem, deploy ou release já publicada.
+
+O estado inicial desta rodada estava limpo em main@5ad8348, com staging vazio. Foram alterados somente README principal, índice da Etapa 8, este registro, qualidade/testes e notas da release. Hashes antes/depois em `.local/mvp-documentary-closure` comprovam a preservação dos demais arquivos rastreados. Links alterados e `git diff --check` conferidos; nenhum código, teste, dependência, script, Dockerfile, Compose ou workflow foi modificado.
+
+Não foram repetidos testes locais, auditoria NuGet, Docker ou reprodução 8B. Os artefatos históricos permanecem intactos, inclusive a reprodução composta da 8B: etapas principais comprovadas e limpeza complementar do próprio workspace, com resultado original **1/`completed=false`** preservado, sem alegação de execução integral do orquestrador final com saída zero.
+
+A CI #19 aprova **somente 5ad8348**, não esta revisão documental posterior, que ainda depende de publicação autorizada e de sua própria CI. Nenhum stage, commit, push, tag, release, alteração remota ou deploy foi realizado. A publicação da primeira GitHub Release permanece uma ação separada, sujeita à autorização do autor e à conferência do SHA/CI escolhido para a tag.
