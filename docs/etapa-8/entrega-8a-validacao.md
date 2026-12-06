@@ -602,3 +602,9 @@ Estado final: **main@b912335fc3928f1b52b05de0c5ecdaa97e95b645**, inventário man
 A pendência de validação externa Linux da correção está **encerrada**. A correção local está aprovada tecnicamente para commit; sua publicação não foi realizada nesta atividade. A **Entrega 8A permanece oficialmente aberta até a aprovação integral da próxima CI**, incluindo auditoria real, build, testes obrigatórios e imagem. A falha histórica da #16 não foi convertida em sucesso e nenhuma CI futura foi antecipadamente aprovada.
 
 **CORREÇÃO DE COMPATIBILIDADE APROVADA PARA COMMIT — VALIDAÇÕES WINDOWS, LINUX E NUGET CONCLUÍDAS.**
+
+## Publicação e encerramento oficial da 8A — confirmação posterior
+
+A correção foi publicada em **7f448b33aef7a1dd4dc0c5fb794537b5f370ffd2**, `fix: ensure dependency audit compatibility with PowerShell 7`. A [CI #17 / 46341351823](https://github.com/JoaoVDM/FinanceFlow/actions/runs/46341351823), job **141593515483**, concluiu com **Success**. A consulta ao GitHub confirmou todas as etapas aprovadas; os logs vinculam o checkout àquele commit e registram regressão **40/40**, auditoria NuGet com saída **0**, build Release, **900 testes aprovados** e build da imagem. Trechos conferidos em `.local/8b-preparation/ci17-excerpt.log` durante a preparação da 8B. Nenhuma validação foi repetida para fazer essa conferência.
+
+**Entrega 8A oficialmente concluída**, preservando as evidências externas e os históricos de falha/correção acima. Essa aprovação não equivale a reprodução da 8B, que tem critérios próprios de clone limpo e ambiente novo, nem inicia a 8C ou autoriza hospedagem/dados financeiros reais.
