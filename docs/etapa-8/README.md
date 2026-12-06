@@ -1,16 +1,22 @@
 # Etapa 8 — Operação e apresentação
 
-Baseline publicada atual: **main@7f448b33aef7a1dd4dc0c5fb794537b5f370ffd2**, `fix: ensure dependency audit compatibility with PowerShell 7`. A **8A está oficialmente concluída**: GitHub Actions **#17 / 46341351823 — Success**, com restore, regressão 40/40, auditoria NuGet, Release build, 900 testes e imagem aprovados. A **8B foi tecnicamente aprovada para commit em 06/12/2026**, por evidências da reprodução externa e da recuperação complementar da limpeza. Permanece não publicada e oficialmente aberta até publicação autorizada e aprovação da próxima CI. Os registros anteriores permanecem abaixo como histórico.
+Baseline publicada atual: **main@1a9eac056f0ff4f1a2b56eea3ffcada4f6bb1b4f**, `feat: validate reproducible setup from a clean clone`. **8A e 8B oficialmente concluídas.** A [GitHub Actions #18 / 47674419548](https://github.com/JoaoVDM/FinanceFlow/actions/runs/47674419548) foi conferida diretamente: commit esperado e todas as etapas aprovadas. A reprodução da 8B permanece baseada em evidências compostas, com saída original 1 e limpeza complementar comprovada. A **8C está aprovada tecnicamente para commit e permanece aberta até publicação autorizada e CI aprovada**. Licença **[MIT](../../LICENSE)** aplicada, Copyright (c) 2026 João Vitor Domene Maganini; **v1.0.0 aprovada pelo autor**, sem tag ou release publicada.
 
 Baseline de início da 8A: **main@7e736f5**, `feat: consolidate financial queries and performance analysis`. O usuário confirmou publicação da 7C, **CI #15 / 45943711591 — Success** e encerramento das Etapas 1 a 7. A suíte externa anterior tem **887/887** (116 Domain, 189 Application, 582 Integration). A análise de desempenho concluiu 32 cenários, 160 amostras e 64 planos reais, sem necessidade de novos índices.
 
 | Entrega | Escopo | Estado |
 |---|---|---|
 | 8A | Revisão operacional, segurança, configuração e validação isolada | Concluída/publicada; correção em 7f448b3; CI #17 Success |
-| 8B | Reprodução a partir de clone limpo | Aprovada tecnicamente para commit por evidências compostas; limpeza complementar validada; não publicada, aguarda publicação autorizada e próxima CI |
-| 8C | Documentação profissional e preparação de release | Pendente; não iniciada |
+| 8B | Reprodução a partir de clone limpo | Concluída/publicada em 1a9eac0; CI #18 Success; evidências compostas e limpeza complementar preservadas |
+| 8C | Documentação profissional e preparação de release | Aprovada tecnicamente para commit; MIT aplicada e v1.0.0 aprovada; aberta até publicação autorizada e CI, sem tag/release publicada |
 
 Veja [validação 8A](entrega-8a-validacao.md) e [segurança e operação](seguranca-e-operacao.md). A API continua um portfólio com dados fictícios, sem aprovação para dados financeiros reais ou hospedagem pública. Nenhum serviço foi contratado ou publicado nesta entrega.
+
+A [validação 8C](entrega-8c-validacao.md) registra a reorganização documental, preservação por hashes, auditoria final, licença autorizada, guias, exemplos, diagramas e material de portfólio. Índice de uso: [arquitetura](../arquitetura.md), [instalação](../guia-de-instalacao.md), [API](../referencia-api.md), [demonstração](../demonstracao.md), [qualidade](../qualidade-e-testes.md), [portfólio](../portfolio/vitrine-dev.md) e [notas da v1.0.0 preparada](../release/v1.0.0.md). Concluir o roadmap não equivale a publicar a primeira GitHub Release. Nenhuma publicação está autorizada por esta auditoria.
+
+## Histórico das auditorias e estados anteriores
+
+Os registros abaixo conservam as conclusões e pendências das respectivas datas; não substituem o estado atual acima.
 
 A [validação 8B](entrega-8b-validacao.md) documenta o orquestrador local, independente do conteúdo clonado da baseline publicada. A preparação no sandbox aprovou inicialmente 18 controles e registrou bloqueios de clone/Docker, preservados no histórico. Na execução externa **20261204-000503-620-39a22940800a**, foram conferidos clone GitHub real e limpo, configuração própria, recursos exclusivos, **900/900 testes (116/189/595)**, **40/40 regressões NuGet**, auditoria real de oito projetos/net10.0 (**259 ocorrências/105 pares únicos**, nenhum advisory identificado na consulta), banco vazio, HTTPS e persistência financeira. Os 184 registros de subprocessos têm saída zero, incluindo as 18 verificações de limpeza Docker. A saída final original **1** continua preservada: a remoção do workspace falhou por caminho longo e foi concluída separadamente, com o helper corrigido, no mesmo workspace. A primeira falha de parsing também está documentada. **22/22 controles** passaram em PS5.1, e o complemento `.local/8b-cleanup-fix/recovery-summary.json` comprova a ausência dos arquivos privados. A auditoria aceitou essas evidências compostas sem exigir repetição integral; não atribui saída zero ao orquestrador final completo. 8C e o encerramento da Etapa 8 permanecem pendentes.
 

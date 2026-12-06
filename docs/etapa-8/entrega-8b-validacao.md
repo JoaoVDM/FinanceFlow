@@ -335,3 +335,9 @@ Git conferido em **main@7f448b33**, com os cinco arquivos locais esperados: trê
 **Aprovação técnica para commit. A 8B permanece não publicada e oficialmente aberta até publicação autorizada e aprovação da próxima CI; 8C não iniciada.** Não há comando externo de limpeza ou repetição integral requerido por este parecer. Alterações posteriores devem ser avaliadas quanto à evidência que possam invalidar.
 
 **ENTREGA 8B APROVADA PARA COMMIT — REPRODUÇÃO A PARTIR DE CLONE LIMPO COMPROVADA, COM LIMPEZA COMPLEMENTAR VALIDADA.**
+
+## Publicação e encerramento oficial da 8B — 06/12/2026
+
+Publicada em **1a9eac056f0ff4f1a2b56eea3ffcada4f6bb1b4f**, `feat: validate reproducible setup from a clean clone`. A [GitHub Actions #18 / 47674419548](https://github.com/JoaoVDM/FinanceFlow/actions/runs/47674419548) foi conferida diretamente no GitHub: branch main, SHA esperado, execução concluída com **Success**. Job **146160779721** e todas as etapas foram aprovados, incluindo Docker, restore, regressão offline, auditoria real, build Release, suíte funcional e build da imagem diagnóstica.
+
+**Entrega 8B oficialmente concluída.** A CI do commit publicado não altera a natureza da reprodução histórica: execução principal com saída **1/`completed=false`**, associada à limpeza complementar comprovada no próprio workspace. Não se declara execução integral do orquestrador final com saída zero. Nenhum artefato, resumo ou código de saída anterior foi modificado; não houve repetição da reprodução para a consolidação documental da 8C.
